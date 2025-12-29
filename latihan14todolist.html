@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glassmorphism To-Do App</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(120deg, #1d2671, #c33764);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .app-header {
+      padding: 24px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .app-header h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .app-header p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+      padding: 20px;
+    }
+
+    .input-area input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+    }
+
+    .input-area input::placeholder {
+      color: rgba(255,255,255,0.7);
+    }
+
+    .input-area button {
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: none;
+      background: #00f2fe;
+      background: linear-gradient(135deg, #00f2fe, #4facfe);
+      color: #000;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .input-area button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    li:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    li.checked .task {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .task {
+      flex: 1;
+    }
+
+    .delete {
+      margin-left: 12px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .delete:hover {
+      background: #ff4d4d;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 12px;
+      font-size: 12px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <div class="app-header">
+      <h1>My Tasks</h1>
+      <p>Stay focused. Stay productive.</p>
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="taskInput" placeholder="What do you need to do?" />
+      <button onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList">
+      <li><span class="task">Finish assignment</span><span class="delete">×</span></li>
+      <li class="checked"><span class="task">Pay electricity bill</span><span class="delete">×</span></li>
+    </ul>
+
+    <div class="footer">Glassmorphism To-Do • HTML CSS JS</div>
+  </div>
+
+  <script>
+    const list = document.getElementById("taskList");
+
+    list.addEventListener("click", (e) => {
+      if (e.target.classList.contains("delete")) {
+        e.target.parentElement.remove();
+      } else if (e.target.classList.contains("task") || e.target.tagName === "LI") {
+        e.target.closest("li").classList.toggle("checked");
+      }
+    });
+
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const text = input.value.trim();
+
+      if (!text) {
+        alert("Task cannot be empty!");
+        return;
+      }
+
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="task">${text}</span><span class="delete">×</span>`;
+      list.appendChild(li);
+      input.value = "";
+    }
+  </script>
+
+</body>
+</html>
